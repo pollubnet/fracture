@@ -1,4 +1,6 @@
-﻿namespace Fracture.Server.Components.Popups;
+﻿using Fracture.Server.Modules.Chomies.Services;
+
+namespace Fracture.Server.Components.Popups;
 
 public partial class SettingsPopup
 {
@@ -14,5 +16,11 @@ public partial class SettingsPopup
             await ItemsRepository.AddItemAsync(item);
             UserService.Inventory.Add(item);
         }
+    }
+
+    public async Task GenerateNewEgg()
+    {
+        var egg = EggGenerator.Generate();
+        UserService.Eggs.Add(egg);
     }
 }

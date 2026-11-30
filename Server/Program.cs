@@ -2,6 +2,7 @@ using System.ClientModel;
 using Fracture.Server.Components;
 using Fracture.Server.Modules.AI.Models;
 using Fracture.Server.Modules.AI.Services;
+using Fracture.Server.Modules.Chomies.Services;
 using Fracture.Server.Modules.Database;
 using Fracture.Server.Modules.FloodFill;
 using Fracture.Server.Modules.Items.Models;
@@ -39,6 +40,7 @@ builder.Services.AddSingleton<RandomProvider>(r);
 
 builder.Services.AddSingleton<INameGenerator, MarkovNameGenerator>();
 builder.Services.AddSingleton<IItemGenerator, ItemGenerator>();
+builder.Services.AddSingleton<EggGenerator>();
 builder.Services.AddSingleton<PrefixesGenerator>();
 builder.Services.AddSingleton<VersionInfoProvider>();
 builder.Services.AddSingleton<IMapRepository, InMemoryMapRepository>();

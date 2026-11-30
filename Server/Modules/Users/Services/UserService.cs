@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using Fracture.Server.Modules.Chomies.Models;
 using Fracture.Server.Modules.Database;
 using Fracture.Server.Modules.Items.Models;
 using Fracture.Server.Modules.Users.Models;
@@ -25,6 +26,8 @@ public class UserService(IItemsRepository _itemsRepository, IUsersRepository _us
     /// How many items can be equipped at the same time. Rings don't count towards this limit, as you can equip multiple rings.
     /// </summary>
     public int EquipmentSlots { get; } = 6;
+
+    public ObservableCollection<Egg> Eggs { get; } = new();
 
     public async Task LoadUserAsync(User user)
     {

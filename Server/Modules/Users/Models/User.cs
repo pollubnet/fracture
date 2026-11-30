@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
+using Fracture.Server.Modules.Chomies.Models;
 using Fracture.Server.Modules.Items.Models;
 
 namespace Fracture.Server.Modules.Users.Models;
@@ -23,6 +24,9 @@ public class User
     [InverseProperty(nameof(Item.CreatedBy))]
     [JsonIgnore]
     public virtual ICollection<Item> Items { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual ICollection<Egg> Eggs { get; set; } = [];
 
     [InverseProperty(nameof(ItemDropped.User))]
     [JsonIgnore]

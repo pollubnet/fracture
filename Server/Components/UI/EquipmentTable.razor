@@ -3,6 +3,16 @@
 @using Fracture.Server.Modules.Users.Services
 @rendermode InteractiveServer
 @inject UserService UserService
+@inject MovementService MovementService
+
+<div id="egg-list">
+    @foreach (var egg in UserService.Eggs)
+    {
+        <div class="egg-item">
+            <div class="">@egg.Id - @egg.StepsRemainingToHatch</div>
+        </div>
+    }    
+</div>
 
 <table class="equipmentTable">
 	<tr>
@@ -45,6 +55,23 @@
 	protected override void OnInitialized()
 	{
 		UserService.Equipment.CollectionChanged += (sender, e) => StateHasChanged();
+		UserService.Eggs.CollectionChanged += (sender, e) => StateHasChanged();
+
+		MovementService.OnMoved += async (sender, args) =>
+		{
+            foreach (var egg in UserService.Eggs)
+            {
+                egg.StepsRemainingToHatch--;
+                if (egg.StepsRemainingToHatch <= 0)
+                {
+                    //var newChomie = await MovementService.HatchEggAsync(egg);
+                    //UserService.Eggs.Remove(egg);
+                    //UserService.Chomies.Add(newChomie);
+                }
+            };
+
+			StateHasChanged();
+		};
 	}
 
 	private string ToCss(string name)

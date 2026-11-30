@@ -1,12 +1,14 @@
-﻿@using Fracture.Server.Modules.Shared
-@using Fracture.Server.Modules.Items.Services
+﻿@using Fracture.Server.Modules.Chomies.Services
 @using Fracture.Server.Modules.Database
+@using Fracture.Server.Modules.Items.Services
+@using Fracture.Server.Modules.Shared
 @using Fracture.Server.Modules.Users.Services
 
 @inject VersionInfoProvider VersionInfoProvider
 @inject IItemGenerator ItemGenerator
 @inject IItemsRepository ItemsRepository
 @inject UserService UserService
+@inject EggGenerator EggGenerator
 
 <div class="settings-popup">
     <h3>Settings</h3>
@@ -17,5 +19,9 @@
     
     <div class="actionButton settingsPopupButton" @onclick="GenerateNewItem">
         <div class="actionButton-content">Generate new random item</div>
+    </div>
+
+    <div class="actionButton settingsPopupButton" @onclick="GenerateNewEgg">
+        <div class="actionButton-content">Generate new random egg</div>
     </div>
 </div>
